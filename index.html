@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Unique Salon | Colorful & Fresh</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;900&display=swap" rel="stylesheet">
+    
+    <style>
+        /* CORE RESET & BRIGHT VARIABLES */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Nunito', sans-serif;
+        }
+
+        :root {
+            --pink: #2e31eb;
+            --purple: #9D00FF;
+            --orange: #FF5E00;
+            --blue: #00D4FF;
+            --yellow: #FFD700;
+            --text-dark: #222;
+            --bg-light: #FAFAFA;
+        }
+
+        body {
+            background-color: var(--bg-light);
+            color: var(--text-dark);
+            overflow-x: hidden;
+        }
+
+        /* VIBRANT HEADER */
+        header {
+            position: fixed;
+            width: 100%;
+            top: 0;
+            background: linear-gradient(90deg, var(--pink), var(--purple));
+            padding: 15px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 900;
+            color: white;
+            text-decoration: none;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 20px;
+        }
+
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            font-size: 1.1rem;
+            font-weight: 700;
+            padding: 8px 15px;
+            border-radius: 20px;
+            transition: 0.3s;
+        }
+
+        nav ul li a:hover {
+            background-color: rgba(255, 255, 255, 0.2);
+            transform: scale(1.05);
+        }
+
+        /* MOBILE MENU (Hamburger) */
+        .menu-toggle {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+            gap: 6px;
+        }
+
+        .menu-toggle span {
+            width: 30px;
+            height: 4px;
+            background-color: white;
+            border-radius: 2px;
+        }
+
+        /* SUPER COLORFUL HERO SECTION */
+        .hero {
+            height: 100vh;
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 0 20px;
+            overflow: hidden;
+            margin-top: 60px;
+        }
+
+        .hero-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url('https://www.google.com/maps/place/The+Unique+Salon/@23.8267387,87.6931891,3a,75y/data=!3m8!1e2!3m6!1sAF1QipPb7DCUty8fVPmefJKdQKtAaNt0tZRuJ0_bJVIE!2e10!3e12!6shttps:%2F%2Flh3.googleusercontent.com%2Fp%2FAF1QipPb7DCUty8fVPmefJKdQKtAaNt0tZRuJ0_bJVIE%3Dw203-h152-k-no!7i4080!8i3060!4m9!3m8!1s0x39f9e7cacf1f3085:0x19ef856499f47118!8m2!3d23.8267488!4d87.6930708!10e5!14m1!1BCgIgAQ!16s%2Fg%2F11v0p7nr61?authuser=0&entry=ttu&g_ep=EgoyMDI2MDIxOC4wIKXMDSoASAFQAw%3D%3D#');
+            background-size: cover;
+            background-position: center;
+            z-index: -2;
+            animation: pulseBg 10s infinite alternate;
+        }
+
+        /* Colorful Gradient Overlay over the image */
+        .hero-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(255, 20, 147, 0.7), rgba(0, 212, 255, 0.7));
+            z-index: -1;
+        }
+
+        @keyframes pulseBg {
+            0% { transform: scale(1); }
+            100% { transform: scale(1.1); }
+        }
+
+        .hero-content {
+            color: white;
+            animation: slideUp 1s ease-out;
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(50px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .hero h1 {
+            font-size: 4rem;
+            font-weight: 900;
+            margin-bottom: 15px;
+            text-shadow: 3px 3px 0px var(--purple);
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin-bottom: 30px;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            text-shadow: 1px 1px 3px rgba(0,0,0,0.5);
+        }
+
+        .btn {
+            background: var(--yellow);
+            color: var(--text-dark);
+            padding: 15px 40px;
+            text-decoration: none;
+            font-size: 1.2rem;
+            font-weight: 900;
+            border-radius: 50px;
+            box-shadow: 0 8px 15px rgba(255, 215, 0, 0.4);
+            transition: 0.3s;
+            display: inline-block;
+        }
+
+        .btn:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 12px 20px rgba(255, 215, 0, 0.6);
+        }
+
+        /* COLORFUL SERVICES SECTION */
+        .services {
+            padding: 80px 5%;
+            text-align: center;
+            background: white;
+        }
+
+        .services h2 {
+            font-size: 3rem;
+            color: var(--purple);
+            margin-bottom: 40px;
+        }
+
+        .service-container {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            flex-wrap: wrap;
+        }
+
+        .service-card {
+            background: white;
+            padding: 40px 20px;
+            border-radius: 20px;
+            width: 320px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+            transition: 0.4s;
+            position: relative;
+            overflow: hidden;
+            border-bottom: 8px solid;
+        }
+
+        /* Unique colors for each card */
+        .card-1 { border-color: var(--pink); }
+        .card-2 { border-color: var(--blue); }
+        .card-3 { border-color: var(--orange); }
+
+        .service-card:hover {
+            transform: translateY(-15px);
+        }
+
+        .service-icon {
+            font-size: 3rem;
+            margin-bottom: 15px;
+        }
+
+        .service-card h3 {
+            font-size: 1.8rem;
+            margin-bottom: 15px;
+            color: var(--text-dark);
+        }
+
+        .service-card p {
+            font-size: 1rem;
+            color: #555;
+            line-height: 1.6;
+        }
+
+        /* COLORFUL FOOTER */
+        footer {
+            background: linear-gradient(45deg, var(--orange), var(--pink));
+            color: white;
+            text-align: center;
+            padding: 60px 20px;
+        }
+
+        footer h3 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 0px rgba(0,0,0,0.1);
+        }
+
+        .contact-box {
+            background: rgba(255, 255, 255, 0.2);
+            padding: 20px;
+            border-radius: 15px;
+            display: inline-block;
+            margin-bottom: 20px;
+            backdrop-filter: blur(5px);
+        }
+
+        footer p {
+            font-size: 1.2rem;
+            margin: 10px 0;
+            font-weight: 700;
+        }
+
+        footer a {
+            color: var(--yellow);
+            text-decoration: none;
+            font-size: 1.5rem;
+            font-weight: 900;
+        }
+
+        /* MOBILE OPTIMIZATION */
+        @media (max-width: 768px) {
+            .menu-toggle {
+                display: flex;
+            }
+
+            nav ul {
+                position: fixed;
+                top: 60px;
+                left: -100%;
+                width: 100%;
+                height: calc(100vh - 60px);
+                background: linear-gradient(180deg, var(--purple), var(--pink));
+                flex-direction: column;
+                justify-content: center;
+                align-items: center;
+                gap: 40px;
+                transition: 0.4s ease-in-out;
+            }
+
+            nav ul.active {
+                left: 0;
+            }
+
+            nav ul li a {
+                font-size: 2rem;
+            }
+
+            .hero h1 {
+                font-size: 2.8rem;
+            }
+
+            .hero p {
+                font-size: 1.1rem;
+            }
+
+            .services h2 {
+                font-size: 2.2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <a href="#" class="logo">The Unique Salon</a>
+        <div class="menu-toggle" id="mobile-menu">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+        <nav>
+            <ul id="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#services">Services</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section id="home" class="hero">
+        <div class="hero-bg"></div>
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <h1>Let Your Colors Shine!</h1>
+            <p>Welcome to The Unique Salon. Fresh styles, bold colors, and the ultimate pampering experience in West Bengal.</p>
+            <a href="#contact" class="btn">Get Glamorous</a>
+        </div>
+    </section>
+
+    <section id="services" class="services">
+        <h2>What We Do Best</h2>
+        <div class="service-container">
+            <div class="service-card card-1">
+                <div class="service-icon">✂️</div>
+                <h3>Hair Magic</h3>
+                <p>From vivid colors to fresh cuts, we bring your dream hairstyle to life with top-tier products.</p>
+            </div>
+            <div class="service-card card-2">
+                <div class="service-icon">💆‍♀️</div>
+                <h3>Relaxing Spa</h3>
+                <p>Kick back and relax. Our colorful spa room offers facials and massages that melt the stress away.</p>
+            </div>
+            <div class="service-card card-3">
+                <div class="service-icon">💄</div>
+                <h3>Makeup & Glam</h3>
+                <p>Getting ready for a party or a wedding? Our makeup artists will make sure you steal the show.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact">
+        <footer>
+            <h3>Come Visit Us!</h3>
+            <div class="contact-box">
+                <p>📍 Ahmadpur, Bhagabatipur, West Bengal 731201</p>
+                <p>📞 <a href="tel:09126480252">09126480252</a></p>
+            </div>
+            <p style="font-size: 0.9rem; margin-top: 30px; font-weight: 400;">© 2026 The Unique Salon. Designed to stand out.</p>
+        </footer>
+    </section>
+
+    <script>
+        const mobileMenu = document.getElementById('mobile-menu');
+        const navLinks = document.getElementById('nav-links');
+
+        // Toggle mobile menu
+        mobileMenu.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+        });
+
+        // Close menu when a link is clicked
+        document.querySelectorAll('nav ul li a').forEach(link => {
+            link.addEventListener('click', () => {
+                navLinks.classList.remove('active');
+            });
+        });
+    </script>
+</body>
+</html>
